@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Classificador Inteligente de Leads</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div>
+          <h1>Classificador Inteligente de Leads</h1>
+          <div class="sub">Dashboard em tempo real com WhatsApp + ChatGPT</div>
+        </div>
+      </header>
+
+      <section class="grid-kpi">
+        <article class="card"><div class="kpi-title">Leads Quentes</div><div id="kpiHot" class="kpi-value hot">0</div></article>
+        <article class="card"><div class="kpi-title">Leads Mornos</div><div id="kpiWarm" class="kpi-value warm">0</div></article>
+        <article class="card"><div class="kpi-title">Leads Frios</div><div id="kpiCold" class="kpi-value cold">0</div></article>
+        <article class="card"><div class="kpi-title">Leads de Compra</div><div id="kpiBuy" class="kpi-value buy">0</div></article>
+        <article class="card"><div class="kpi-title">Leads de Suporte</div><div id="kpiSupport" class="kpi-value support">0</div></article>
+      </section>
+
+      <section class="panel">
+        <article class="card">
+          <h3>Classificacao manual (teste rapido)</h3>
+          <form id="leadForm">
+            <label>Nome<input name="nome" required /></label>
+            <label>Telefone<input name="telefone" required /></label>
+            <label>Email<input name="email" type="email" /></label>
+            <label>Origem
+              <select name="origem">
+                <option value="site">site</option>
+                <option value="whatsapp">whatsapp</option>
+                <option value="instagram">instagram</option>
+                <option value="indicacao">indicacao</option>
+              </select>
+            </label>
+            <label>Status
+              <select name="status">
+                <option value="novo">novo</option>
+                <option value="em_atendimento">em_atendimento</option>
+                <option value="qualificado">qualificado</option>
+                <option value="convertido">convertido</option>
+                <option value="perdido">perdido</option>
+              </select>
+            </label>
+            <label style="grid-column: 1 / -1;">Mensagem
+              <textarea name="mensagem" required></textarea>
+            </label>
+            <button type="submit">Classificar Lead</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <h3>Leads</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>Intencao</th>
+                <th>Interesse</th>
+                <th>Temperatura</th>
+                <th>Proxima Acao</th>
+                <th>Status</th>
+                <th>Resumo</th>
+              </tr>
+            </thead>
+            <tbody id="leadTableBody"></tbody>
+          </table>
+        </article>
+      </section>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
